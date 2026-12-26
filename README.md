@@ -1,4 +1,4 @@
-# Gestion intelligente des feux tricolores (ROS 2 Jazzy + Gazebo Harmonic)
+# Système de gestion intelligente des feux tricolores (ROS 2 Jazzy + Gazebo Harmonic)
 
 ## Installation
     mkdir -p ~/smart_traffic_ws/src && cd ~/smart_traffic_ws/src
