@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.8)
+project(smart_traffic)
+set(CMAKE_INSTALL_RPATH_USE_LINK_PATH TRUE)
+find_package(ament_cmake REQUIRED)
+find_package(rclcpp REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(gz_transport_vendor REQUIRED)
+find_package(gz-transport13 REQUIRED)
+find_package(gz_msgs_vendor REQUIRED)
+find_package(gz-msgs10 REQUIRED)
+add_executable(poseur src/poseur.cpp)
+target_compile_features(poseur PRIVATE cxx_std_17)
+target_link_libraries(poseur rclcpp::rclcpp ${std_msgs_TARGETS}
+  gz-transport13::gz-transport13 gz-msgs10::gz-msgs10)
+install(TARGETS poseur DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch worlds rviz DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/plc_node.py scripts/jetson_node.py scripts/trafic_node.py
+  scripts/viz_node.py scripts/scenario.py scripts/essais.py DESTINATION lib/${PROJECT_NAME})
+install(FILES scripts/commun.py scripts/modbus.py scripts/logique_plc.py
+  scripts/trafic_positions.py DESTINATION lib/${PROJECT_NAME})
+ament_package()

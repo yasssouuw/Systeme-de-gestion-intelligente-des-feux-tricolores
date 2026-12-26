@@ -1,0 +1,33 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Global Options:
+    Fixed Frame: world
+    Background Color: 48; 48; 48
+  Displays:
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Carrefour
+      Enabled: true
+      Topic: {Value: /carrefour/marqueurs, Depth: 5, Reliability Policy: Reliable}
+    - Class: rviz_default_plugins/Image
+      Name: Panneau P4
+      Enabled: true
+      Topic: {Value: /p4/image, Depth: 2, Reliability Policy: Reliable}
+    - Class: rviz_default_plugins/Image
+      Name: Vision Jetson
+      Enabled: true
+      Topic: {Value: /jetson/debug, Depth: 2, Reliability Policy: Reliable}
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Distance: 60
+      Pitch: 0.95
+      Yaw: 4.712
+      Focal Point: {X: 0, Y: 0, Z: 0}
+  Value: true
+Window Geometry:
+  Width: 1400
+  Height: 900
